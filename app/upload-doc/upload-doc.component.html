@@ -1,0 +1,122 @@
+
+<!-- <div class="card mt-3 shadow-sm"> -->
+   
+
+  <!-- <div class="card-header bg-primary text-white fw-semibold">
+    Upload & View Assets
+  </div> -->
+
+  <!-- <div class="card-body"> -->
+
+    
+ <!-- <div class="d-flex align-items-center">
+  <input 
+    type="file" 
+    id="fileInput" 
+    (change)="onFileSelected($event)" 
+    class="d-none" 
+  />
+
+  <label for="fileInput" class="btn btn-outline-primary d-flex align-items-center">
+    <i class="bi bi-upload me-2"></i> Upload File
+  </label>
+</div> -->
+<div class="position-relative" id="assetCardLoaderContainer" #assetCardLoaderContainer>
+<div class="d-flex align-items-center gap-2">
+  <!-- Upload Button -->
+  <div>
+    <input 
+      type="file" 
+      id="fileInput" 
+      (change)="onFileSelected($event)" 
+      class="d-none"
+    />
+
+    <label for="fileInput" class="btn btn-primary d-flex align-items-center">
+      <i class="bi bi-upload me-2"></i> Upload File
+    </label>
+  </div>
+
+  <!-- Download Button -->
+  <button 
+    class="btn btn-success d-flex align-items-center"
+    (click)="downloadFileBase64()"
+    
+    [disabled]="!fileUploadedFlag">
+    <i class="bi bi-file-earmark-excel me-2"></i> Download Excel
+  </button>
+</div>
+
+<!-- File name shown separately, not affecting button alignment -->
+<div *ngIf="fileName" class="mt-1 text-muted text-truncate" style="max-width: 250px;">
+  {{ fileName }}
+</div>
+
+ <!-- <div class="d-flex align-items-center gap-2">
+      <input 
+        type="file" 
+        id="fileInput" 
+        (change)="onFileSelected($event)" 
+        class="d-none" 
+      />
+
+      <label for="fileInput" class="btn btn-primary d-flex align-items-center">
+        <i class="bi bi-upload me-2"></i> Upload File
+      </label>
+      
+
+<div *ngIf="fileName" class="mt-2 text-muted text-truncate" style="max-width: 250px;">
+  {{ fileName }}
+</div>
+
+  
+       <button 
+        class="btn btn-success d-flex align-items-center"
+        (click)="exportToExcel(assetDataTable)"
+        [disabled]="!showAssetDataTable">
+        <i class="bi bi-file-earmark-excel me-2"></i> Download Excel
+      </button>
+    </div> -->
+
+
+    <!-- Modal -->
+<div class="modal fade" id="assetTableModal" tabindex="-1" aria-labelledby="assetTableModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content rounded-3 shadow">
+      
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title" id="assetTableModalLabel">Duplicate Uploaded Assets</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="table-responsive">
+          <table
+            *ngIf="showAssetDataTable && dtOptions"
+            id="assetTable"
+            datatable
+            [dtOptions]="dtOptions"
+            class="table table-bordered table-hover text-center align-middle mb-0 nowrap"
+            width="100%">
+            <thead class="table-light text-dark border-bottom border-2"></thead>
+          </table>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button 
+          class="btn btn-outline-success d-flex align-items-center"
+          (click)="exportToExcel(assetDataTable)">
+          <i class="bi bi-file-earmark-excel me-2"></i> Download Excel
+        </button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+    <div *ngIf="assetDataTable.length === 0 && dataFetched" class="alert alert-warning">
+      No records found in the file.
+    </div>
+</div>

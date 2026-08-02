@@ -1,0 +1,388 @@
+/* General Layout */
+.container-fluid {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  
+  /* Card Styling */
+  .card {
+    border: none;
+    
+     border-radius: 12px;
+    // transition: box-shadow 0.2s ease;
+  }
+
+  .card.card-body {
+    border: none;
+    background-color: #708599;
+    // border-radius: 12px;
+    // transition: box-shadow 0.2s ease;
+  }
+
+  
+  // .card:hover {
+  //   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+  // }
+  
+  .card-header {
+   // background-color: #84a8cc;
+    background-color: var(--secondaryColor);
+    border-bottom: none;
+    font-size: 1rem;
+  }
+  
+  .card-body {
+    font-size: 0.95rem;
+  }
+  
+  /* Stats Section */
+  // .row.text-center .card-body {
+  //   // padding: 1rem 0.5rem;
+  // }
+  
+  // .row.text-center .card-body i {
+  //   display: block;
+  //   margin-bottom: 0.5rem;
+  // }
+  
+  /* Typography */
+  h3 {
+    font-weight: 600;
+  }
+  
+  ul.list-unstyled li {
+    margin-bottom: 8px;
+  }
+  
+  /* Chart Placeholders */
+  .card-body div[style*="background-color"] {
+    color: #888;
+    font-weight: 500;
+    font-size: 0.9rem;
+    // border-radius: 6px;
+  }
+  
+  /* Responsive Adjustments */
+  // @media (max-width: 767px) {
+  //   .row.text-center .col-md-2 {
+  //     margin-bottom: 1rem;
+  //   }
+  // }
+
+
+
+
+
+  /* Light blue background for the stats area */
+// .bg-light-blue {
+//   background-color: #6b80a1;
+//   max-width: 1100px;
+//   width: 100%;
+// }
+
+/* Card width adjustment so five fit in a row */
+.stat-card {
+  flex: 1 1 15%;
+  max-width: 15%;
+  padding: 0 4px;
+}
+
+.stats-wrapper {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  border-radius: 6px;
+}
+
+/* Card center styling */
+// .card {
+//   border-radius: 10px;
+// }
+
+@media (max-width: 991px) {
+  .stat-card {
+    max-width: 50%;
+    margin-bottom: 1rem;
+  }
+}
+
+@media (max-width: 575px) {
+  .stat-card {
+    max-width: 100%;
+  }
+
+
+
+}
+
+
+  .kpi-card {
+  // border-radius: 1rem;
+  // transition: transform 0.2s ease-in-out, box-shadow 0.2s;
+  // box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  // min-height: 200px;
+  background-color: #ffffff;
+  cursor: pointer;
+}
+
+.kpi-card-selected {
+  border: 2px solid #0d6efd;
+  box-shadow: 0 0 12px rgba(13, 110, 253, 0.4);
+}
+
+// Data table Css
+
+.card-headerTable {
+  font-size: 1.1rem;
+  background: linear-gradient(90deg, #0d6efd, #0b5ed7);
+  border-bottom: 1px solid #dee2e6;
+}
+
+table thead th {
+  background-color: #f1f3f5;
+  color: #343a40;
+  // font-weight: 600;
+  // text-transform: uppercase;
+  // font-size: 0.875rem;
+  // letter-spacing: 0.5px;
+  // padding: 0.75rem;
+  column-width: 150px;
+  // word-wrap: break-word;
+}
+
+::ng-deep #tableData1 thead th {
+  font-weight: 500 !important; 
+}
+::ng-deep #tableData2 thead th {
+  font-weight: 500 !important; 
+}
+::ng-deep #tableData3 thead th {
+  font-weight: 500 !important; 
+}
+::ng-deep #tableData4 thead th {
+  font-weight: 500 !important; 
+}
+::ng-deep #tableData5 thead th {
+  font-weight: 500 !important; 
+}
+
+table.table-hover tbody tr:hover {
+  background-color: #e9f5ff;
+  transition: background-color 0.3s ease;
+}
+
+table td, table th {
+  padding: 0.75rem;
+  vertical-align: middle;
+  font-size: 0.875rem;
+}
+
+table .badge {
+  font-size: 0.75rem;
+  padding: 0.4em 0.6em;
+  border-radius: 0.4rem;
+  letter-spacing: 0.3px;
+}
+::ng-deep #tableData1_filter {
+  margin-bottom: 10px;
+}
+::ng-deep #tableData2_filter {
+  margin-bottom: 10px;
+}
+::ng-deep #tableData3_filter {
+  margin-bottom: 10px;
+}
+::ng-deep #tableData4_filter {
+  margin-bottom: 10px;
+}
+::ng-deep #tableData5_filter {
+  margin-bottom: 10px;
+}
+
+::ng-deep #tableData1_filter label {
+  font-weight: 500;
+}
+::ng-deep #tableData2_filter label {
+  font-weight: 500;
+}
+::ng-deep #tableData3_filter label {
+  font-weight: 500;
+}
+::ng-deep #tableData4_filter label {
+  font-weight: 500;
+}
+::ng-deep #tableData5_filter label {
+  font-weight: 500;
+}
+
+::ng-deep #tableData1_filter input[type="search"] {
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  padding: 5px 10px;
+  width: 180px;
+  font-size: 0.875rem;
+  margin-left: 8px;
+}
+::ng-deep #tableData2_filter input[type="search"] {
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  padding: 5px 10px;
+  width: 180px;
+  font-size: 0.875rem;
+  margin-left: 8px;
+}
+::ng-deep #tableData3_filter input[type="search"] {
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  padding: 5px 10px;
+  width: 180px;
+  font-size: 0.875rem;
+  margin-left: 8px;
+}
+::ng-deep #tableData4_filter input[type="search"] {
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  padding: 5px 10px;
+  width: 180px;
+  font-size: 0.875rem;
+  margin-left: 8px;
+}
+::ng-deep #tableData5_filter input[type="search"] {
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  padding: 5px 10px;
+  width: 180px;
+  font-size: 0.875rem;
+  margin-left: 8px;
+}
+
+// ::ng-deep #tableData1 thead th {
+//   white-space: normal !important;
+//   word-wrap: break-word;
+//   line-height: 1.2;
+//   font-weight: 400 !important;
+//   vertical-align: middle;
+// }
+
+
+
+// .table thead th {
+//   background-color: #f8f9fa;
+//   color: #495057;
+//   font-weight: 600;
+// }
+
+// .table-hover tbody tr:hover {
+//   background-color: #f1f1f1;
+// }
+
+// .table td, .table th {
+//   vertical-align: middle;
+// }
+
+// .badge {
+//   font-size: 0.85rem;
+//   padding: 0.4em 0.6em;
+//   border-radius: 0.5rem;
+// }
+
+::ng-deep #tableData1 tbody td {
+  border-bottom: 3px solid #dee2e6 !important;
+}
+::ng-deep #tableData2 tbody td {
+  border-bottom: 3px solid #dee2e6 !important;
+}
+::ng-deep #tableData3 tbody td {
+  border-bottom: 3px solid #dee2e6 !important;
+}
+::ng-deep #tableData4 tbody td {
+  border-bottom: 3px solid #dee2e6 !important;
+}
+::ng-deep #tableData5 tbody td {
+  border-bottom: 3px solid #dee2e6 !important;
+}
+
+  
+html {
+  scroll-behavior: smooth;
+}
+
+.nav-tabs .nav-link {
+  cursor: pointer;
+}
+
+.puff-in-center {
+	animation: puff-in-center 0.7s cubic-bezier(0.470, 0.000, 0.745, 0.715) both;
+}
+
+@keyframes puff-in-center {
+  0% {
+    transform: scale(2);
+    filter: blur(4px);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    filter: blur(0px);
+    opacity: 1;
+  }
+}
+
+.expiry-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  will-change: transform;
+}
+
+.expiry-card:hover {
+  transform: scale(1.1); /* Increased from 1.05 to 1.1 */
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3); /* Deeper shadow for more lift */
+  z-index: 3;
+}
+
+
+.slide-in-top {
+	-webkit-animation: slide-in-top 0.5s ease-in-out both;
+	        animation: slide-in-top 0.5s ease-in-out both;
+}
+
+@-webkit-keyframes slide-in-top {
+  0% {
+    -webkit-transform: translateY(-1000px);
+            transform: translateY(-1000px);
+    opacity: 0;
+  }
+  100% {
+    -webkit-transform: translateY(0);
+            transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes slide-in-top {
+  0% {
+    -webkit-transform: translateY(-1000px);
+            transform: translateY(-1000px);
+    opacity: 0;
+  }
+  100% {
+    -webkit-transform: translateY(0);
+            transform: translateY(0);
+    opacity: 1;
+  }
+}
+/* Added by Arun for the css styling*/
+/* Document upload small styles */
+.upload-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.preview-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px;
+  border-radius: 6px;
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  .preview-meta { display:flex; gap:6px; align-items: baseline; }
+  .preview-actions { button { font-size: 12px; } }
+}

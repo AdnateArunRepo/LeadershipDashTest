@@ -1,0 +1,68 @@
+<section class="vh-100" style="background-color: #508bfc;">
+  <div class="container py-5 h-100">
+    <div class="row d-flex justify-content-center align-items-center h-100">
+      <div class="col-12 col-md-8 col-lg-6 col-xl-5">
+        <div class="card shadow-2-strong" style="border-radius: 1rem;">
+          <div class="card-body p-5 text-center">
+
+            <img src="./assets/images/maruti-suzuki-logo.png" alt="Logo" class="login-logo mb-4">
+
+            <h3 class="mb-5">Sign in</h3>
+
+            <div data-mdb-input-init class="form-outline mb-4">
+              <label class="form-label" for="form2Example1"  >Email</label>
+              <input type="text"  id="form2Example1" [(ngModel)]="data.user" class="form-control form-control-lg" />
+            </div>
+
+            <div data-mdb-input-init class="form-outline mb-4">
+              <label class="form-label" for="form2Example2" >Password</label>
+              <input type="password" id="form2Example2" [(ngModel)]="data.pass" class="form-control form-control-lg" />
+            </div>
+
+            <button data-mdb-button-init data-mdb-ripple-init class="btn btn-primary btn-lg btn-block" type="button" (click)="login(data)">Login</button>
+
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- 
+<div class="container h-100 mt-4">
+  <div class="d-flex justify-content-center align-items-center">
+    <form>
+      <div data-mdb-input-init class="form-outline mb-4">
+        <input
+          type="email"
+          id="form2Example1"
+          [(ngModel)]="data.user"
+          name="Email"
+          class="form-control"
+        />
+        <label class="form-label" for="form2Example1">Email address</label>
+      </div>
+
+      <div data-mdb-input-init class="form-outline mb-4">
+        <input
+          type="password"
+          id="form2Example2"
+          [(ngModel)]="data.pass"
+          name="Password"
+          class="form-control"
+        />
+        <label class="form-label" for="form2Example2">Password</label>
+      </div>
+
+      <button
+        type="button"
+        data-mdb-button-init
+        data-mdb-ripple-init
+        class="btn btn-primary btn-block mb-4"
+        (click)="login(data)"
+      >
+        Sign in
+      </button>
+    </form>
+  </div>
+</div> -->

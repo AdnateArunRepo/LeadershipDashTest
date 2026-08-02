@@ -1,0 +1,67 @@
+<div class="container text-center mt-5">
+  <!-- Maruti Suzuki Logo -->
+  <!-- <img src="https://az-ci-afde-prd-arena-01-e7fmh3dxacbgeyh5.z01.azurefd.net/-/media/images/maruti/marutisuzuki/global/maruti-logo.webp?h=39&w=194&la=en&hash=A8D386DD695C25850B9EE818532657AC" alt="Maruti Suzuki Logo" class="img-fluid mb-4" style="max-width: 200px;"> -->
+
+  <!-- Cards Section -->
+  <div class="row">
+    <!-- Policy Intimation Card -->
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Policy Intimation</h5>
+          <p class="card-text">
+            Notify us about your policy details for seamless service.
+          </p>
+          <a
+            href="#"
+            class="btn btn-primary redirectButton"
+            (click)="createProcess('intimation')"
+            [class.disabled]="(isLoading$ | async) ?? false"
+            [attr.aria-disabled]="(isLoading$ | async) ?? false"
+            >Intimate Policy</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- Policy Registration Card -->
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Policy Registration</h5>
+          <p class="card-text">
+            Register your policy to avail exclusive benefits.
+          </p>
+          <a
+            href="#"
+            class="btn btn-primary redirectButton"
+            (click)="createProcess('registration')"
+            [class.disabled]="(isLoading$ | async) ?? false"
+            [attr.aria-disabled]="(isLoading$ | async) ?? false"
+            >Register Policy</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- Policy Updation Card -->
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Policy Updation</h5>
+          <p class="card-text">
+            Update your policy details for better coverage.
+          </p>
+          <a
+            href="#"
+            class="btn btn-primary redirectButton"
+            (click)="createProcess('updation')"
+            [class.disabled]="(isLoading$ | async) ?? false"
+            [attr.aria-disabled]="(isLoading$ | async) ?? false"
+            >Update Existing Policy</a
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

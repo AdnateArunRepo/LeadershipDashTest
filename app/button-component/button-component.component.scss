@@ -1,0 +1,17 @@
+/* Smaller button styling */
+.button {
+    padding: 5px 12px;     /* reduced padding */
+    font-size: 12px;        /* smaller text */
+    border: none;
+    background-color: #232e72;
+    color: white;
+    cursor: pointer;
+    border-radius: 4px;     /* slightly tighter corners */
+    text-align: center;
+    display: inline-block;
+  }
+  
+  .button:hover {
+    background-color: #171F4C;
+  }
+  

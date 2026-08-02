@@ -1,0 +1,1482 @@
+<!-- <p>dashboard works!</p> -->
+<div class="container-fluid mt-4">
+  <div class="d-flex  justify-content-center align-items-center mb-4">
+    <h2 style="color: var(--primaryColor);" class="fw-bold">Insurance Policy Management Dashboard</h2>
+    <!-- <small class="text-muted">Apr 24, 2024</small> -->
+  </div>
+
+
+  <!-- Tabs -->
+  <ul class="nav nav-tabs">
+    <li class="nav-item">
+      <a class="nav-link" [class.active]="activeTab === 'dashboard'" (click)="selectTab('dashboard')"
+        href="javascript:void(0)">Dashboard</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" [class.active]="activeTab === 'reports'" (click)="selectTab('reports')"
+        href="javascript:void(0)">Reports</a>
+    </li>
+  </ul>
+
+  <!-- Tab Content -->
+  <div class="mt-3">
+    <div *ngIf="activeTab === 'dashboard'" >
+
+      <div class="container slide-in-top">
+        <div class="row justify-content-center text-center mb-4">
+          <div class="col-12 col-sm-12 col-md-6 col-lg-4 mb-4" *ngFor="let card of summaryCards; let i = index">
+
+            <div class="rounded-3" [ngClass]="{ 'kpi-card-selected': selectedCardIndex === i }">
+
+              <div class="card-header fw-semibold p-1 text-white"
+                [ngStyle]="{ 'background-color': card.cardHeaderBackground }">
+                {{ card.title }}
+              </div>
+
+              <div class="card shadow-sm kpi-card" (click)="toggleCardSelection(i, card?.title)">
+                <div class="card-body text-center">
+
+                  <!-- Total Section -->
+                  <p style="color: var(--primaryColor);" class="text-secondary small mb-1"><strong>Total</strong></p>
+                  <p [ngClass]="{ 'text-decoration-underline': selectedCardIndex === i }"
+                    class="fw-bold text-primary mb-1"
+                    (click)="onCardClick(card?.title, 'Total', i); $event.stopPropagation()">
+                    <strong>{{card.total }}</strong>
+                  </p>
+                  <p class="text-secondary mb-0"
+                    *ngIf="card?.title === 'Policy Intimation' && PolicyIntimationData?.totalSum">
+                    {{ (PolicyIntimationData.totalSum | currency:'INR':'symbol') }}
+                  </p>
+                  <p class="text-secondary mb-0"
+                    *ngIf="card?.title === 'Policy Registrations' && PolicyRegistrationData?.totalSum">
+                    {{ (PolicyRegistrationData.totalSum | currency:'INR':'symbol') }}
+                  </p>
+                  <p class="text-secondary mb-0"
+                    *ngIf="card?.title === 'Policy Updation' && PolicyUpdationData?.totalSum">
+                    {{ (PolicyUpdationData.totalSum | currency:'INR':'symbol') }}
+                  </p>
+                  <p class="text-secondary mb-0"
+                    *ngIf="card?.title === 'Policy Declarations' && PolicyDeclarationsData?.totalSum">
+                    {{ (PolicyDeclarationsData.totalSum | currency:'INR':'symbol') }}
+                  </p>
+                  <p class="text-secondary mb-0"
+                    *ngIf="card?.title === 'Claims Intimation' && PolicyDeclarationsData?.totalSum">
+                    {{ (ClaimsIntimationData.totalSum | currency:'INR':'symbol') }}
+                  </p>
+
+                  <!-- Approved / In Progress Section -->
+                  <div class="d-flex justify-content-evenly mt-2 px-2 mx-auto">
+                    <div class="border-end pe-3">
+                      <p class="mb-0 text-secondary small"><strong>{{ card.leftLabel }}</strong></p>
+                      <p [ngClass]="{ 'text-decoration-underline': selectedCardIndex === i }"
+                        class="mb-0 text-success fs-6 fw-semibold"
+                        (click)="onCardClick(card?.title, 'Approved', i); $event.stopPropagation()">{{
+                        card.leftValue }}</p>
+                      <p class="text-secondary mb-0"
+                        *ngIf="card?.title === 'Policy Intimation' && PolicyIntimationData?.approvedSum">
+                        {{ (PolicyIntimationData.approvedSum | currency:'INR':'symbol') }}
+                      </p>
+                      <p class="text-secondary mb-0"
+                        *ngIf="card?.title === 'Policy Registrations' && PolicyRegistrationData?.approvedSum">
+                        {{ (PolicyRegistrationData.approvedSum | currency:'INR':'symbol') }}
+                      </p>
+                      <p class="text-secondary mb-0"
+                        *ngIf="card?.title === 'Policy Updation' && PolicyUpdationData?.approvedSum">
+                        {{ (PolicyUpdationData.approvedSum | currency:'INR':'symbol') }}
+                      </p>
+                      <p class="text-secondary mb-0"
+                        *ngIf="card?.title === 'Policy Declarations' && PolicyDeclarationsData?.approvedSum">
+                        {{ (PolicyDeclarationsData.approvedSum | currency:'INR':'symbol') }}
+                      </p>
+                      <p class="text-secondary mb-0"
+                        *ngIf="card?.title === 'Claims Intimation' && ClaimsIntimationData?.approvedSum">
+                        {{ (ClaimsIntimationData.approvedSum | currency:'INR':'symbol') }}
+                      </p>
+                    </div>
+                    <div class="ps-3">
+                      <p class="mb-0 text-secondary small"><strong>{{ card.rightLabel }}</strong></p>
+                      <p [ngClass]="{ 'text-decoration-underline': selectedCardIndex === i }"
+                        class="mb-0 text-warning fs-6 fw-semibold"
+                        (click)="onCardClick(card?.title, 'Inprogress', i); $event.stopPropagation()">{{
+                        card.rightValue }}</p>
+                      <p class="text-secondary mb-0"
+                        *ngIf="card?.title === 'Policy Intimation' && PolicyIntimationData?.pendingSum">
+                        {{ (PolicyIntimationData.pendingSum | currency:'INR':'symbol') }}
+                      </p>
+                      <p class="text-secondary mb-0"
+                        *ngIf="card?.title === 'Policy Registrations' && PolicyRegistrationData?.pendingSum">
+                        {{ (PolicyRegistrationData.pendingSum | currency:'INR':'symbol') }}
+                      </p>
+                      <p class="text-secondary mb-0"
+                        *ngIf="card?.title === 'Policy Updation' && PolicyUpdationData?.pendingSum">
+                        {{ (PolicyUpdationData.pendingSum | currency:'INR':'symbol') }}
+                      </p>
+                      <p class="text-secondary mb-0"
+                        *ngIf="card?.title === 'Policy Declarations' && PolicyDeclarationsData?.pendingSum">
+                        {{ (PolicyDeclarationsData.pendingSum | currency:'INR':'symbol') }}
+                      </p>
+                      <p class="text-secondary mb-0"
+                        *ngIf="card?.title === 'Claims Intimation' && ClaimsIntimationData?.pendingSum">
+                        {{ (ClaimsIntimationData.pendingSum | currency:'INR':'symbol') }}
+                      </p>
+
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- *********** Registration T-Days Card Starts *********** -->
+
+      <div class="row mb-4 mt-3 text-center"
+        *ngIf="(showPolRegDataTable)">
+        <div class="col-12">
+          <div class="card mt-4">
+  <div class="card-header bg-primary text-white text-start">
+    <strong>Policy Expiry Status</strong>
+  </div>
+
+  <div class="card-body">
+    <div class="row text-center">
+      <div class="col-md-3 mb-4" *ngFor="let card of expiryTypeWiseSummary" #cardRef>
+  <div
+    class="card h-100 shadow-sm expiry-card"
+    [ngClass]="card.borderColor"
+  >
+    <div
+      class="card-header text-white d-flex justify-content-between align-items-center"
+      [ngClass]="card.colorClass"
+    >
+      <strong>T-{{ card.type }}</strong>
+    </div>
+    <div class="card-body">
+      <h2 class="fw-bold text-decoration-underline" style="cursor:pointer;" (click)="onRegDaysCardClick(card?.type,card?.dataTableData); $event.stopPropagation()">{{ card.total }}</h2>
+      <p class="mb-1">Net Premium</p>
+      <p class="text-primary fw-semibold">{{ card.netPremium }}</p>
+      <p class="mb-1">Sum Insured</p>
+      <p class="text-primary fw-semibold">{{ card.totalSumInsured }}</p>
+    </div>
+  </div>
+</div>
+
+    </div>
+  </div>
+</div>
+
+          </div>
+          </div> 
+          
+          
+          <!-- *********** Registration T-Days Card Ends *********** -->
+
+      <div class="row mb-4 mt-3 text-center" 
+        *ngIf="(showDataTable || showPolRegDataTable || showPolUpdationDataTable || showPolDeclarationsDataTable || showClaimsIntimationDataTable)">
+        <div class="col-12">
+          <div class="card shadow-sm rounded-3">
+            <div
+              class="card-header card-headerTable bg-primary text-white fw-bold d-flex align-items-center justify-content-between text-center">
+              <span>Charts</span>
+            </div>
+            <div class="card-body">
+              <div class="charts-selection mb-3 col-lg-4">
+                <select class="form-select mb-3" [(ngModel)]="selectedChartType" (change)="onChartTypeChange()">
+                  <option value="pie" selected>Pie</option>
+                  <option value="bar">Bar</option>
+                  <option value="line">Line</option>
+                  <option value="doughnut">Donut</option>
+                </select>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-4" *ngFor="let config of chartConfigs">
+                  <div class="card shadow-sm h-100">
+                    <div class="card-header bg-primary text-white fw-bold">
+                      {{ config.category }} Policy Summary
+                    </div>
+                    <div class="card-body d-flex justify-content-center align-items-center" style="height: 300px;">
+                      <canvas baseChart [data]="config.chartData" [options]="config.chartOptions"
+                        [type]="config.chartType">
+                      </canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Policy Intimation Data Table Starts -->
+      <div class="row mb-4 mt-3" id="intimationCardLoaderContainer" #intimationCardLoaderContainer
+        class="position-relative" *ngIf="showDataTable">
+        <div class="col-12">
+          <div class="card shadow-sm rounded-3">
+            <div
+              class="card-header card-headerTable bg-primary text-white fw-bold d-flex align-items-center justify-content-between ">
+              <span>Total Policy Intimations</span>
+              <i class="bi bi-file-earmark-excel fs-5 text-white me-2"
+                [ngStyle]="{ 'cursor': 'pointer', 'display': 'inline-block' }"
+                (click)="exportToExcel(policyIntimationDataTable)" title="Download Excel">
+              </i>
+
+            </div>
+            <div class="card-body p-3">
+              <div class="table-responsive">
+                <table *ngIf="showDataTable && dtOptions" id="tableData1" datatable [dtOptions]="dtOptions"
+                  class="table border border-secondary-subtle border table-bordered table-hover text-center align-middle mb-0 nowrap"
+                  width="100%">
+                  <thead class="table-light text-dark border-bottom border-2">
+                  </thead>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Policy Intimation Data Table Ends -->
+
+      <!-- Policy Registration Data Table -->
+      <div class="row mb-4 mt-3" id="registrationCardLoaderContainer" #registrationCardLoaderContainer
+        class="position-relative" *ngIf="showPolRegDataTable">
+        <div class="col-12">
+          <div class="card shadow-sm rounded-3">
+            <div
+              class="card-header card-headerTable bg-primary text-white fw-bold d-flex align-items-center justify-content-between ">
+              <span>Total Policy Registrations</span>
+              <i class="bi bi-file-earmark-excel fs-5 text-white me-2" style="cursor: pointer;"
+                (click)="exportToExcel(policyRegistrationDataTable)" title="Download Excel">
+              </i>
+
+            </div>
+            <div class="card-body p-3">
+
+              <div class="table-responsive">
+                <table *ngIf="showPolRegDataTable && dtOptions2" id="tableData2" datatable [dtOptions]="dtOptions2"
+                  class="table border border-secondary-subtle border table-bordered table-hover text-center align-middle mb-0 nowrap"
+                  width="100%">
+                  <thead class="table-light text-dark border-bottom border-2">
+                  </thead>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Policy Registration Data Table Ends -->
+
+      <!-- Policy Updation Data Table Starts -->
+
+      <div class="row mb-4 mt-3" id="updationCardLoaderContainer" #updationCardLoaderContainer class="position-relative"
+        *ngIf="showPolUpdationDataTable">
+        <div class="col-12">
+          <div class="card shadow-sm rounded-3">
+            <div
+              class="card-header card-headerTable bg-primary text-white fw-bold d-flex align-items-center justify-content-between ">
+              <span>Total Policy Updation</span>
+              <i class="bi bi-file-earmark-excel fs-5 text-white me-2" style="cursor: pointer;"
+                (click)="exportToExcel(policyUpdationDataTable)" title="Download Excel">
+              </i>
+
+            </div>
+            <div class="card-body p-3">
+              <div class="table-responsive">
+                <table *ngIf="showPolUpdationDataTable && dtOptions3" id="tableData3" datatable [dtOptions]="dtOptions3"
+                  class="table border border-secondary-subtle border table-bordered table-hover text-center align-middle mb-0 nowrap"
+                  width="100%">
+                  <thead class="table-light text-dark border-bottom border-2">
+                  </thead>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Policy Updation Data Table Ends -->
+
+      <!-- Policy Declarations Data Table Starts -->
+
+      <div class="row mb-4 mt-3" id="declarationsCardLoaderContainer" #declarationsCardLoaderContainer
+        class="position-relative" *ngIf="showPolDeclarationsDataTable">
+        <div class="col-12">
+          <div class="card shadow-sm rounded-3">
+            <div
+              class="card-header card-headerTable bg-primary text-white fw-bold d-flex align-items-center justify-content-between ">
+              <span>Total Policy Declarations</span>
+              <i class="bi bi-file-earmark-excel fs-5 text-white me-2" style="cursor: pointer;"
+                (click)="exportToExcel(policyDeclarationsDataTable)" title="Download Excel">
+              </i>
+
+            </div>
+            <div class="card-body p-3">
+              <div class="table-responsive">
+                <table *ngIf="showPolDeclarationsDataTable && dtOptions4" id="tableData4" datatable
+                  [dtOptions]="dtOptions4"
+                  class="table border border-secondary-subtle border table-bordered table-hover text-center align-middle mb-0 nowrap"
+                  width="100%">
+                  <thead class="table-light text-dark border-bottom border-2">
+                  </thead>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Policy Declaration Data Table Ends -->
+
+      <!-- Claims Intimation Data Table Starts -->
+
+      <div class="row mb-4 mt-3" id="claimsIntimationCardLoaderContainer" #claimsIntimationCardLoaderContainer
+        class="position-relative" *ngIf="showClaimsIntimationDataTable">
+        <div class="col-12">
+          <div class="card shadow-sm rounded-3">
+            <div
+              class="card-header card-headerTable bg-primary text-white fw-bold d-flex align-items-center justify-content-between ">
+              <span>Total Claims Intimations</span>
+              <i class="bi bi-file-earmark-excel fs-5 text-white me-2" style="cursor: pointer;"
+                (click)="exportToExcel(claimsIntimationDataTable)" title="Download Excel">
+              </i>
+
+            </div>
+            <div class="card-body p-3">
+              <div class="table-responsive">
+                <table *ngIf="showClaimsIntimationDataTable && dtOptions5" id="tableData5" datatable
+                  [dtOptions]="dtOptions5"
+                  class="table border border-secondary-subtle border table-bordered table-hover text-center align-middle mb-0 nowrap"
+                  width="100%">
+                  <thead class="table-light text-dark border-bottom border-2">
+                  </thead>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLaims Intimation Data Table Ends -->
+
+    </div>
+
+    <div *ngIf="activeTab === 'reports'">
+
+
+      <div class="card mt-3 shadow-sm">
+        <div class="card-header bg-primary text-white fw-semibold">
+          Select a Section
+        </div>
+
+        <div class="card-body">
+          <div class="mb-3">
+            <label for="sectionSelect" class="form-label">Choose Section:</label>
+            <select class="form-select" id="sectionSelect" [(ngModel)]="selectedOption" (change)="onSectionChange()"
+              aria-label="Default select example">
+              <option value="" disabled selected>Select</option>
+              <option value="PIntimation">Policy Intimation</option>
+              <option value="PRegistrations">Policy Registrations</option>
+              <option value="PUpdation">Policy Updation</option>
+              <option value="CIntimations">Claims Intimation</option>
+              <option value="PDeclarations">Policy Declarations</option>
+            </select>
+          </div>
+
+          <!-- Policy Intimations Filters Starts    -->
+
+
+          <div *ngIf="selectedOption === 'PIntimation'">
+
+            <!-- Search Filters Start -->
+            <div class="d-flex justify-content-center mb-3">
+              <div class="d-flex flex-wrap align-items-end gap-3">
+
+                <div class="d-flex align-items-center gap-2" *ngIf="!useCustomDate">
+                  <label class="form-label mb-0">Period:</label>
+                  <select class="form-select form-select-sm" [(ngModel)]="selectPeriod" (change)="periodChange($event)">
+                    <option value="" selected>Select Period</option>
+                    <option value="last_week">Weekly</option>
+                    <option value="last_month">Monthly</option>
+                    <option value="last_quarter">Quarterly</option>
+                    <option value="last_year">Annual</option>
+                  </select>
+                </div>
+
+                <div class="d-flex align-items-center gap-2" *ngIf="useCustomDate">
+                  <label class="form-label mb-0">From:</label>
+                  <input type="date" class="form-control form-control-sm" [(ngModel)]="fromDate"
+                    (change)="onDateChange()" />
+                  <label class="form-label mb-0">To:</label>
+                  <input type="date" class="form-control form-control-sm" [(ngModel)]="toDate" [min]="fromDate"
+                    (change)="onDateChange()" />
+                </div>
+
+                <div class="form-check d-flex align-items-center mb-0">
+                  <input class="form-check-input me-1" type="checkbox" id="customDateToggle" [(ngModel)]="useCustomDate"
+                    (change)="OnCustomSelectChange($event)" />
+                  <label class="form-check-label mb-0" for="customDateToggle">Custom</label>
+                </div>
+
+                <div class="d-flex align-items-center gap-2" *ngIf="displayTypeSelect">
+                  <label class="form-label mb-0">Type:</label>
+                  <select class="form-select form-select-sm" [(ngModel)]="typeChangeSelect"
+                    (change)="TypeChange($event)">
+                    <option value="">Select Type</option>
+                    <option value="Status">Status</option>
+                    <option value="Mapping">Mapping</option>
+                  </select>
+                </div>
+
+                <div *ngIf="displayStatusSelect" class="d-flex align-items-center gap-2">
+                  <label class="form-label mb-0">Status:</label>
+                  <select class="form-select form-select-sm" [(ngModel)]="selectStatus">
+                    <option value="" selected>Select</option>
+                    <option value="Approved">Approved</option>
+                    <option value="Pending">Pending</option>
+                  </select>
+                </div>
+
+                <div *ngIf="displayYesNoSelect" class="d-flex align-items-center gap-2">
+                  <label class="form-label mb-0">Mapping:</label>
+                  <select class="form-select form-select-sm" [(ngModel)]="selectMapping">
+                    <option value="" selected>Select</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                  </select>
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                  <button class="btn btn-success btn-sm" (click)="downloadReport()"
+                    [disabled]="!((!useCustomDate && selectPeriod) || (useCustomDate && fromDate && toDate))">
+                    Search
+                  </button>
+                </div>
+
+                <button class="btn btn-secondary btn-sm" (click)="clearFilters()">Clear All Filters</button>
+
+
+              </div>
+            </div>
+
+            <!-- Search Filter Ends -->
+
+            <!-- Policy Intimation Data Table Starts -->
+            <div class="row mb-4 mt-3" id="intimationCardLoaderContainer" #intimationCardLoaderContainer
+              class="position-relative" *ngIf="showDataTable">
+              <div class="col-12">
+                <div class="card shadow-sm rounded-3">
+                  <div
+                    class="card-header card-headerTable bg-primary text-white fw-bold d-flex align-items-center justify-content-between ">
+                    <span>Policy Intimations Data</span>
+                    <i class="bi bi-file-earmark-excel fs-5 text-white me-2"
+                      [ngStyle]="{ 'cursor': 'pointer', 'display': 'inline-block' }"
+                      (click)="exportToExcel(policyIntimationDataTable)" title="Download Excel">
+                    </i>
+
+                  </div>
+                  <div class="card-body p-3">
+                    <div class="table-responsive">
+                      <table *ngIf="showDataTable && dtOptions" id="tableData1" datatable [dtOptions]="dtOptions"
+                        class="table border border-secondary-subtle border table-bordered table-hover text-center align-middle mb-0 nowrap"
+                        width="100%">
+                        <thead class="table-light text-dark border-bottom border-2">
+                        </thead>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Policy Intimation Data Table Ends -->
+
+
+          </div>
+
+          <!-- Policy Intimations Filters Ends    -->
+
+
+
+          <!-- ********* Policy Refistrations  Starts  *************    -->
+
+
+
+          <div *ngIf="selectedOption === 'PRegistrations'">
+            <!-- Search Filters Start -->
+
+            <div class="d-flex justify-content-center mb-3">
+              <div class="d-flex flex-wrap align-items-end gap-3">
+
+                <div class="d-flex align-items-center gap-2" *ngIf="!useCustomDate">
+                  <label class="form-label mb-0">Period:</label>
+                  <select class="form-select form-select-sm" [(ngModel)]="selectPeriod"
+                    (change)="periodChangePolReg($event)">
+                    <option value="" selected>Select Period</option>
+                    <option value="last_week">Weekly</option>
+                    <option value="last_month">Monthly</option>
+                    <option value="last_quarter">Quarterly</option>
+                    <option value="last_year">Annual</option>
+                  </select>
+                </div>
+
+                <div class="d-flex align-items-center gap-2" *ngIf="useCustomDate">
+                  <label class="form-label mb-0">From:</label>
+                  <input type="date" class="form-control form-control-sm" [(ngModel)]="fromDate"
+                    (change)="onDateChange()" />
+                  <label class="form-label mb-0">To:</label>
+                  <input type="date" class="form-control form-control-sm" [(ngModel)]="toDate" [min]="fromDate"
+                    (change)="onDateChange()" />
+                </div>
+
+                <div class="form-check d-flex align-items-center mb-0">
+                  <input class="form-check-input me-1" type="checkbox" id="customDateToggle" [(ngModel)]="useCustomDate"
+                    (change)="OnCustomSelectChangeRegistration($event)" />
+                  <label class="form-check-label mb-0" for="customDateToggle">Custom</label>
+                </div>
+
+                <div *ngIf="displayStatusSelect" class="d-flex align-items-center gap-2">
+                  <label class="form-label mb-0">Status:</label>
+                  <select class="form-select form-select-sm" [(ngModel)]="selectStatus">
+                    <option value="" selected>Select</option>
+                    <option value="Approved">Approved</option>
+                    <option value="Pending">Pending</option>
+                  </select>
+                </div>
+
+                <div class="d-flex align-items-center gap-2 nowrap">
+                  <label class="form-label mb-0">Policy Number:</label>
+                  <select class="form-select form-select-sm" [(ngModel)]="policyNumber">
+                    <option value="" selected>Select</option>
+                    <option value="Approved">Approved</option>
+                    <option *ngFor="let policy of policyNumbersArray" [value]="policy">{{policy}}</option>
+                  </select>
+                </div>
+                
+                <div class="d-flex align-items-center gap-2 nowrap">
+                  <label class="form-label mb-0">Insurance Company:</label>
+                  <select class="form-select form-select-sm" [(ngModel)]="vendorName">
+                    <option value="" selected>Select</option>
+                    <option value="Approved">Approved</option>
+                    <option *ngFor="let vendor of vendorNamesArray" [value]="vendor">{{vendor}}</option>
+                  </select>
+                </div>
+
+                <!-- <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-success btn-sm" (click)="searchPolicyRegFilters()"
+                  [disabled]="!((!useCustomDate && selectPeriod) || (useCustomDate && fromDate && toDate))">
+                  Search
+                </button>
+              </div> -->
+                <div class="d-flex align-items-center gap-2">
+                  <button class="btn btn-success btn-sm" (click)="searchPolicyRegFilters()">
+                    Search
+                  </button>
+                </div>
+
+                <button class="btn btn-secondary btn-sm" (click)="clearFiltersRegistration()">Clear All Filters</button>
+
+
+              </div>
+            </div>
+
+            <!-- Search Filter Ends -->
+
+            <!-- Policy Registration Data Table -->
+            <div class="row mb-4 mt-3" id="registrationCardLoaderContainer" #registrationCardLoaderContainer
+              class="position-relative" *ngIf="showPolRegDataTable">
+              <div class="col-12">
+                <div class="card shadow-sm rounded-3">
+                  <div
+                    class="card-header card-headerTable bg-primary text-white fw-bold d-flex align-items-center justify-content-between ">
+                    <span>Policy Registrations Data</span>
+                    <i class="bi bi-file-earmark-excel fs-5 text-white me-2" style="cursor: pointer;"
+                      (click)="exportToExcel(policyRegistrationDataTable)" title="Download Excel">
+                    </i>
+
+                  </div>
+                  <div class="card-body p-3">
+
+                    <div class="table-responsive">
+                      <table *ngIf="showPolRegDataTable && dtOptions2" id="tableData2" datatable
+                        [dtOptions]="dtOptions2"
+                        class="table border border-secondary-subtle border table-bordered table-hover text-center align-middle mb-0 nowrap"
+                        width="100%">
+                        <thead class="table-light text-dark border-bottom border-2">
+                        </thead>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Policy Registration Data Table Ends -->
+
+          </div>
+
+          <!-- ************* Policy Refistrations Ends   *************  -->
+
+          <div *ngIf="selectedOption === 'PUpdation'">
+
+            <div class="d-flex justify-content-center mb-3">
+              <div class="d-flex flex-wrap align-items-end gap-3">
+
+                <div class="d-flex align-items-center gap-2" *ngIf="!useCustomDate">
+                  <label class="form-label mb-0">Period:</label>
+                  <select class="form-select form-select-sm" [(ngModel)]="selectPeriod"
+                    (change)="periodChangePolReg($event)">
+                    <option value="" selected>Select Period</option>
+                    <option value="last_week">Weekly</option>
+                    <option value="last_month">Monthly</option>
+                    <option value="last_quarter">Quarterly</option>
+                    <option value="last_year">Annual</option>
+                  </select>
+                </div>
+
+                <div class="d-flex align-items-center gap-2" *ngIf="useCustomDate">
+                  <label class="form-label mb-0">From:</label>
+                  <input type="date" class="form-control form-control-sm" [(ngModel)]="fromDate"
+                    (change)="onDateChange()" />
+                  <label class="form-label mb-0">To:</label>
+                  <input type="date" class="form-control form-control-sm" [(ngModel)]="toDate" [min]="fromDate"
+                    (change)="onDateChange()" />
+                </div>
+
+                <div class="form-check d-flex align-items-center mb-0">
+                  <input class="form-check-input me-1" type="checkbox" id="customDateToggle" [(ngModel)]="useCustomDate"
+                    (change)="OnCustomSelectChangeRegistration($event)" />
+                  <label class="form-check-label mb-0" for="customDateToggle">Custom</label>
+                </div>
+
+                <div *ngIf="displayStatusSelect" class="d-flex align-items-center gap-2">
+                  <label class="form-label mb-0">Status:</label>
+                  <select class="form-select form-select-sm" [(ngModel)]="selectStatus">
+                    <option value="" selected>Select</option>
+                    <option value="Approved">Approved</option>
+                    <option value="Pending">Pending</option>
+                  </select>
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                  <button class="btn btn-success btn-sm" (click)="searchPolicyUpdationFilters()"
+                    [disabled]="!((!useCustomDate && selectPeriod) || (useCustomDate && fromDate && toDate))">
+                    Search
+                  </button>
+                </div>
+
+                <button class="btn btn-secondary btn-sm" (click)="clearFiltersUpdation()">Clear All Filters</button>
+
+
+              </div>
+            </div>
+
+            <!-- Policy Updation Data Table Starts -->
+
+            <div class="row mb-4 mt-3" id="updationCardLoaderContainer" #updationCardLoaderContainer
+              class="position-relative" *ngIf="showPolUpdationDataTable">
+              <div class="col-12">
+                <div class="card shadow-sm rounded-3">
+                  <div
+                    class="card-header card-headerTable bg-primary text-white fw-bold d-flex align-items-center justify-content-between ">
+                    <span>Total Policy Updation</span>
+                    <i class="bi bi-file-earmark-excel fs-5 text-white me-2" style="cursor: pointer;"
+                      (click)="exportToExcel(policyUpdationDataTable)" title="Download Excel">
+                    </i>
+
+                  </div>
+                  <div class="card-body p-3">
+                    <div class="table-responsive">
+                      <table *ngIf="showPolUpdationDataTable && dtOptions3" id="tableData3" datatable
+                        [dtOptions]="dtOptions3"
+                        class="table border border-secondary-subtle border table-bordered table-hover text-center align-middle mb-0 nowrap"
+                        width="100%">
+                        <thead class="table-light text-dark border-bottom border-2">
+                        </thead>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+            <!-- Policy Updation Data Table Ends -->
+
+          </div>
+
+          <!--  ************  Claim Intimation Starts *************  -->
+
+          <div *ngIf="selectedOption === 'CIntimations'">
+
+            <div class="d-flex justify-content-center mb-3">
+              <div class="d-flex flex-wrap align-items-end gap-3">
+
+                <div class="gap-2" *ngIf="!useCustomDate">
+                  <label class="form-label mb-2">Period:</label>
+                  <select class="form-select form-select-sm" [(ngModel)]="selectPeriod"
+                    (change)="periodChangePolReg($event)">
+                    <option value="" selected>Select Period</option>
+                    <option value="last_week">Weekly</option>
+                    <option value="last_month">Monthly</option>
+                    <option value="last_quarter">Quarterly</option>
+                    <option value="last_year">Annual</option>
+                  </select>
+                </div>
+
+                <div class="d-flex gap-2" *ngIf="useCustomDate">
+                  <div>
+                    <label class="form-label mb-2">From:</label>
+                    <input type="date" class="form-control form-control-sm" [(ngModel)]="fromDate"
+                      (change)="onDateChange()" />
+                  </div>
+                  <div>
+                    <label class="form-label mb-0">To:</label>
+                    <input type="date" class="form-control form-control-sm" [(ngModel)]="toDate" [min]="fromDate"
+                      (change)="onDateChange()" />
+                  </div>
+                </div>
+
+                <div class="form-check d-flex align-items-center mb-0">
+                  <input class="form-check-input me-1" type="checkbox" id="customDateToggle" [(ngModel)]="useCustomDate"
+                    (change)="OnCustomSelectChangeRegistration($event)" />
+                  <label class="form-check-label mb-0" for="customDateToggle">Custom</label>
+                </div>
+
+                <div *ngIf="displayStatusSelect" class="gap-2">
+                  <label class="form-label mb-2">Status:</label>
+                  <select class="form-select form-select-sm" [(ngModel)]="selectStatus">
+                    <option disabled value="" selected>Select</option>
+                    <option value="Approved">Approved</option>
+                    <option value="Pending">Pending</option>
+                  </select>
+                </div>
+
+                <div class="gap-2">
+                  <label class="form-label mb-2">Cause Of Loss:</label>
+                  <select class="form-select form-select-sm" [(ngModel)]="causeOfLoss">
+                    <option value="" selected>Select Loss Type</option>
+                    <option value="Jerk & Jolts">Jerk & Jolts</option>
+                    <option value="Mishandling">Mishandling</option>
+                    <option value="Shortage">Shortage</option>
+                    <option value="Fire">Fire</option>
+                    <option value="Theft">Theft</option>
+                    <option value="Water Damage">Water Damage</option>
+                    <option value="Burglary">Burglary</option>
+                    <option value="Accidental Damage">Accidental Damage</option>
+                    <option value="Flood">Flood</option>
+                    <option value="Storm">Storm</option>
+                    <option value="Earthquake">Earthquake</option>
+                    <option value="Loading/Unloading">Loading/Unloading</option>
+                    <option value="Mechanical Breakdown">Mechanical Breakdown</option>
+                    <option value="Malicious Damage">Malicious Damage</option>
+                    <option value="Electrical Breakdown">Electrical Breakdown</option>
+                    <option value="Short Circuit">Short Circuit</option>
+                    <option value="Rain Damage in case of Spare parts">Rain Damage in case of Spare parts</option>
+                    <option value="Others">Others</option>
+                  </select>
+                </div>
+
+                <div class="gap-2">
+                  <label class="form-label mb-2">Type Of Claim:</label>
+                  <select class="form-select form-select-sm" [(ngModel)]="typeOfClaim">
+                    <option disabled value="" selected>Select Claim</option>
+                    <option value="PropertyClaim">Property Claim</option>
+                    <option value="Domestic Transit Claim">Domestic Transit Claim</option>
+                    <option value="International Transit Claim">International Transit Claim</option>
+                    <option value="Others">Others</option>
+                  </select>
+                </div>
+
+                <div class="gap-2">
+                  <label class="form-label mb-2">Policy Number:</label>
+                  <select class="form-select form-select-sm" [(ngModel)]="policyNumberOfClaims">
+                    <option value="" selected>Select Claim</option>
+                    <option *ngFor="let policy of claimsDistinctPolicyNumbers" [value]="policy">{{policy}}</option>
+                  </select>
+                </div>
+
+
+                <div class="d-flex align-items-center gap-2">
+                  <!-- <button class="btn btn-success btn-sm" (click)="searchClaimIntimationFilters()"
+                  [disabled]="!((!useCustomDate && selectPeriod) || (useCustomDate && fromDate && toDate))">
+                  Search
+                </button> -->
+                  <button class="btn btn-success btn-sm" [disabled]="!typeOfClaim"
+                    (click)="searchClaimIntimationFilters()">
+                    Search
+                  </button>
+                </div>
+
+                <button class="btn btn-secondary btn-sm" (click)="clearFiltersClaimsIntimations()">Clear All
+                  Filters</button>
+
+
+              </div>
+            </div>
+
+
+            <!-- Claims Intimation Data Table Starts  -->
+
+
+            <div class="row mb-4 mt-3" id="claimsIntimationCardLoaderContainer" #claimsIntimationCardLoaderContainer
+              class="position-relative" *ngIf="showClaimsIntimationDataTable">
+              <div class="col-12">
+                <div class="card shadow-sm rounded-3">
+                  <div
+                    class="card-header card-headerTable bg-primary text-white fw-bold d-flex align-items-center justify-content-between ">
+                    <span>Total Claims Intimations</span>
+                    <i class="bi bi-file-earmark-excel fs-5 text-white me-2" style="cursor: pointer;"
+                      (click)="exportToExcel(claimsIntimationDataTable)" title="Download Excel">
+                    </i>
+
+                  </div>
+                  <div class="card-body p-3">
+                    <div class="table-responsive">
+                      <table *ngIf="showClaimsIntimationDataTable && dtOptions5" id="tableData5" datatable
+                        [dtOptions]="dtOptions5"
+                        class="table border border-secondary-subtle border table-bordered table-hover text-center align-middle mb-0 nowrap"
+                        width="100%">
+                        <thead class="table-light text-dark border-bottom border-2">
+                        </thead>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CLaims Intimation Data Table Ends -->
+          </div>
+
+          <!-- *********** Claim Intimation Ends ************ -->
+
+          <!-- *********** Policy Declaration Starts ************ -->
+
+          <div *ngIf="selectedOption === 'PDeclarations'">
+
+            <!-- Search Filters Start -->
+
+            <div class="d-flex justify-content-center mb-3">
+              <div class="d-flex flex-wrap align-items-end gap-3">
+
+                <div class="d-flex align-items-center gap-2" *ngIf="!useCustomDate">
+                  <label class="form-label mb-0">Period:</label>
+                  <select class="form-select form-select-sm" [(ngModel)]="selectPeriod"
+                    (change)="periodChangePolReg($event)">
+                    <option value="" selected>Select Period</option>
+                    <option value="last_week">Weekly</option>
+                    <option value="last_month">Monthly</option>
+                    <option value="last_quarter">Quarterly</option>
+                    <option value="last_year">Annual</option>
+                  </select>
+                </div>
+
+                <div class="d-flex align-items-center gap-2" *ngIf="useCustomDate">
+                  <label class="form-label mb-0">From:</label>
+                  <input type="date" class="form-control form-control-sm" [(ngModel)]="fromDate"
+                    (change)="onDateChange()" />
+                  <label class="form-label mb-0">To:</label>
+                  <input type="date" class="form-control form-control-sm" [(ngModel)]="toDate" [min]="fromDate"
+                    (change)="onDateChange()" />
+                </div>
+
+                <div class="form-check d-flex align-items-center mb-0">
+                  <input class="form-check-input me-1" type="checkbox" id="customDateToggle" [(ngModel)]="useCustomDate"
+                    (change)="OnCustomSelectChangeRegistration($event)" />
+                  <label class="form-check-label mb-0" for="customDateToggle">Custom</label>
+                </div>
+
+                <div *ngIf="displayStatusSelect" class="d-flex align-items-center gap-2">
+                  <label class="form-label mb-0">Status:</label>
+                  <select class="form-select form-select-sm" [(ngModel)]="selectStatus">
+                    <option value="" selected>Select</option>
+                    <option value="Approved">Approved</option>
+                    <option value="Pending">Pending</option>
+                  </select>
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                  <button class="btn btn-success btn-sm" (click)="searchPolicyDeclarFilters()"
+                    [disabled]="!((!useCustomDate && selectPeriod) || (useCustomDate && fromDate && toDate))">
+                    Search
+                  </button>
+                </div>
+
+                <button class="btn btn-secondary btn-sm" (click)="clearFiltersDeclarations()">Clear All Filters</button>
+
+
+              </div>
+            </div>
+
+            <!-- Search Filter Ends -->
+
+            <!-- Policy Declarations Data Table Starts -->
+
+            <div class="row mb-4 mt-3" id="declarationsCardLoaderContainer" #declarationsCardLoaderContainer
+              class="position-relative" *ngIf="showPolDeclarationsDataTable">
+              <div class="col-12">
+                <div class="card shadow-sm rounded-3">
+                  <div
+                    class="card-header card-headerTable bg-primary text-white fw-bold d-flex align-items-center justify-content-between ">
+                    <span>Total Policy Declarations</span>
+                    <i class="bi bi-file-earmark-excel fs-5 text-white me-2" style="cursor: pointer;"
+                      (click)="exportToExcel(policyDeclarationsDataTable)" title="Download Excel">
+                    </i>
+
+                  </div>
+                  <div class="card-body p-3">
+                    <div class="table-responsive">
+                      <table *ngIf="showPolDeclarationsDataTable && dtOptions4" id="tableData4" datatable
+                        [dtOptions]="dtOptions4"
+                        class="table border border-secondary-subtle border table-bordered table-hover text-center align-middle mb-0 nowrap"
+                        width="100%">
+                        <thead class="table-light text-dark border-bottom border-2">
+                        </thead>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+            <!-- Policy Declaration Data Table Ends -->
+
+          </div>
+
+          <!-- *********** Policy Declaration Ends ************ -->
+
+        </div>
+      </div>
+
+
+    </div>
+  
+
+
+
+
+  <!-- <div class="d-flex justify-content-center row text-center mb-4">
+      <div class="col-md-2"style="margin-right: auto;">
+    <div class="card shadow-sm" data-bs-toggle="modal" data-bs-target="#detailsModal">
+      <div class="card-body">
+        <i class="bi bi-file-earmark" style="font-size: 24px; color: #0d6efd;"></i>
+        <p class="mt-2 mb-1 fw-bold">Total Policy Intimations</p>
+        <h5>{{IntimationReqTotalCount}}</h5>
+         <div class="d-flex justify-content-between mt-3">
+          <div class="flex-fill">
+            <p class="mb-0"><strong>Approved</strong></p>
+            <p class="mb-0 text-success">{{IntimationReqApprovedCount}}</p>
+          </div>
+
+          <div style="width: 1px; background-color: #ccc; margin: 0 10px;"></div>
+
+          <div class="flex-fill">
+            <p class="mb-0"><strong>Inprogress</strong></p>
+            <p class="mb-0 text-danger">{{IntimationReqInprogressCount}}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-2"style="margin-right: auto;">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <i class="bi bi-file-earmark-text" style="font-size: 24px; color: #0d6efd;"></i>
+        <p class="mt-2 mb-1 fw-bold">Total Policy Registrations</p>
+        <h5>98</h5>
+         <div class="d-flex justify-content-between mt-3">
+        <div class="flex-fill">
+          <p class="mb-0"><strong>Approved</strong></p>
+          <p class="mb-0 text-success">60</p>
+        </div>
+
+        <div style="width: 1px; background-color: #ccc; margin: 0 10px;"></div>
+
+        <div class="flex-fill">
+          <p class="mb-0"><strong>Inprogress</strong></p>
+          <p class="mb-0 text-danger">28</p>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-2"style="margin-right: auto;">
+    <div class="card shadow-sm" >
+      <div class="card-body">
+        <i class="bi bi-arrow-repeat" style="font-size: 24px; color: #0d6efd;"></i>
+        <p class="mt-2 mb-1 fw-bold">Policy Updataion</p>
+        <h5>37</h5>
+         <div class="d-flex justify-content-between mt-3">
+        <div class="flex-fill">
+          <p class="mb-0"><strong>Active</strong></p>
+          <p class="mb-0 text-success">22</p>
+        </div>
+
+        <div style="width: 1px; background-color: #ccc; margin: 0 10px;"></div>
+
+        <div class="flex-fill">
+          <p class="mb-0"><strong>Inactive</strong></p>
+          <p class="mb-0 text-danger">15</p>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-2"style="margin-right: auto;">
+    <div class="card shadow-sm" >
+      <div class="card-body">
+        <i class="bi bi-file-earmark-medical" style="font-size: 24px; color: #0d6efd;"></i>
+        <p class="mt-2 mb-1 fw-bold">Claims Intimated</p>
+        <h5>15</h5>
+          <div class="d-flex justify-content-between mt-3">
+        <div class="flex-fill">
+          <p class="mb-0"><strong>Active</strong></p>
+          <p class="mb-0 text-success">9</p>
+        </div>
+
+        <div style="width: 1px; background-color: #ccc; margin: 0 10px;"></div>
+
+        <div class="flex-fill">
+          <p class="mb-0"><strong>Inactive</strong></p>
+          <p class="mb-0 text-danger">6</p>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-2">
+    <div class="card shadow-sm" >
+      <div class="card-body">
+        <i class="bi bi-signpost" style="font-size: 24px; color: #0d6efd;"></i>
+        <p class="mt-2 mb-1 fw-bold">Marine Declarations</p>
+        <h5>20</h5>
+         <div class="d-flex justify-content-between mt-3">
+        <div class="flex-fill">
+          <p class="mb-0"><strong>Active</strong></p>
+          <p class="mb-0 text-success">12</p>
+        </div>
+
+        <div style="width: 1px; background-color: #ccc; margin: 0 10px;"></div>
+
+        <div class="flex-fill">
+          <p class="mb-0"><strong>Inactive</strong></p>
+          <p class="mb-0 text-danger">8</p>
+        </div>
+      </div>
+
+      </div>
+    </div>
+  </div>
+</div> -->
+
+
+
+  <!-- <div class="d-flex justify-content-center text-center mb-4">
+    <div class="col-md-2 rounded-3" *ngFor="let card of summaryCards; let i = index"
+      style="margin-right: auto; cursor: pointer;" [ngClass]="{ 'kpi-card-selected': selectedCardIndex === i }">
+
+      <div class="card-header fw-semibold p-1 text-white" [ngStyle]="{ 'background-color': card.cardHeaderBackground }">
+        {{ card.title }}
+      </div>
+
+      <div class="card shadow-sm kpi-card" (click)="toggleCardSelection(i,card?.title)">
+        <div class="card-body text-center">
+
+          <div>
+            <p style="color: var(--primaryColor);" class="text-secondary small mb-1"><strong>Total</strong></p>
+            <p class="fw-bold text-primary mb-1"><strong>{{ card.total }}</strong></p>
+            <p class="text-secondary mb-0">
+              {{ card?.title === 'Policy Intimation' && PolicyIntimationData?.totalSum
+              ? (PolicyIntimationData.totalSum | currency:'INR':'symbol') + ' INR'
+              : '' }}
+            </p>
+
+            <p class="text-secondary mb-0">
+              {{ card?.title === 'Policy Registrations' && PolicyRegistrationData?.totalSum
+              ? (PolicyRegistrationData.totalSum | currency:'INR':'symbol') + ' INR'
+              : '' }}
+            </p>
+
+          </div>
+
+          <div class="d-flex justify-content-between mt-2 px-2">
+            <div class=" border-end pe-3">
+              <p style="color: var(--primaryColor);" class="mb-0 text-secondary small"><strong>{{ card.leftLabel
+                  }}</strong></p>
+              <p class="mb-0 text-success fs-6 fw-semibold">{{ card.leftValue }}</p>
+              <p class="text-secondary mb-0">
+                {{card?.title === 'Policy Intimation' && PolicyIntimationData?.approvedSum ? (PolicyIntimationData?.approvedSum | currency:'INR':'symbol') : '' }}
+              </p>
+              <p class="text-secondary mb-0">
+                {{card?.title === 'Policy Registrations' && PolicyRegistrationData?.approvedSum ? (PolicyRegistrationData?.approvedSum | currency:'INR':'symbol') : '' }}
+              </p>
+
+            </div>
+
+            <div class=" ps-3">
+              <p class="mb-0 text-secondary small"><strong>{{ card.rightLabel }}</strong></p>
+              <p class="mb-0 text-danger fs-6 fw-semibold">{{ card.rightValue }}</p>
+               <p class="text-secondary mb-0">
+                {{card?.title === 'Policy Intimation' && PolicyIntimationData?.pendingSum ? (PolicyIntimationData?.pendingSum | currency:'INR':'symbol') : '' }}
+              </p>
+              <p class="text-secondary mb-0">
+                {{card?.title === 'Policy Registrations' && PolicyRegistrationData?.pendingSum ? (PolicyRegistrationData?.pendingSum | currency:'INR':'symbol') : '' }}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div> -->
+
+
+
+
+  <!-- <div class="row" *ngIf="(showDataTable || showPolRegDataTable)">
+    <div class="col-md-6 mb-4" *ngFor="let config of chartConfigs">
+      <div class="card shadow-sm h-100">
+        <div class="card-header bg-primary text-white fw-bold text-center">
+          {{ config.category }} Policy Summary
+        </div>
+        <div class="card-body d-flex justify-content-center align-items-center" style="height: 300px;">
+          <canvas baseChart [data]="config.chartData" [options]="config.chartOptions" [type]="'pie'">
+          </canvas>
+        </div>
+      </div>
+    </div>
+  </div> -->
+
+
+
+  <!-- <div class="row mb-3 mt-3">
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100 text-white">
+      <div class="card-header fw-bold">Claims by Status</div>
+      <div class="card-body">
+        <div style="height: 180px;" class="d-flex justify-content-center align-items-center">
+          <canvas baseChart
+          [data]="claimsPieData"
+          [options]="pieChartOptions"
+          [type]="'pie'">
+        </canvas>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100 text-white">
+      <div class="card-header fw-bold">Claims by Status</div>
+      <div class="card-body">
+        <div style="height: 180px;" class="d-flex justify-content-center align-items-center">
+          <canvas baseChart
+          [data]="claimsPieData"
+          [options]="pieChartOptions"
+          [type]="'pie'">
+        </canvas>
+
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100 text-white">
+      <div class="card-header fw-bold">Claims by Status</div>
+      <div class="card-body">
+        <div style="height: 180px;" class="d-flex justify-content-center align-items-center">
+          <canvas baseChart
+          [data]="claimsPieData"
+          [options]="pieChartOptions"
+          [type]="'pie'">
+        </canvas>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div> -->
+
+
+
+  <!-- Data Tables for Policy Intimations -->
+  <!-- <div class="row mb-3 mt-3" *ngIf="showDataTable === true">
+  <div class="col-md-12">
+  <div class="card shadow-sm">
+    <div class="card-header fw-bold text-white">
+          Total Policy Intimations
+    </div>
+    <div class="card-body">
+      <div class="table-responsive">
+        <table id="tableData1" class="table w-100 table-striped table-bordered table-hover mt-1"
+            datatable [dtOptions]="dtOptions" [dtTrigger]="dtTrigger">
+            <thead class="table-secondary" ></thead>
+        </table>
+    </div>
+    </div>
+    </div>
+    </div>
+    </div> -->
+</div>
+
+<!-- <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Download Report</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+
+        <div class="d-flex mb-2 gap-3">
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="radioDefault" id="radioDefault1" value="period" checked
+              (change)="onRadioChange($event)">
+            <label class="form-check-label" for="radioDefault1">
+              Period
+            </label>
+          </div>
+
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="radioDefault" id="radioDefault2" value="dates"
+              (change)="onRadioChange($event)">
+            <label class="form-check-label" for="radioDefault2">
+              Dates
+            </label>
+          </div>
+        </div>
+
+
+
+        <div class="mb-2" *ngIf="selectedMode === 'period'">
+          <label for="period" class="form-label">Period</label>
+          <select class="form-select" aria-label="Default select example" [(ngModel)]="selectPeriod">
+            <option value="Select" selected>Select</option>
+            <option value="last_week">Weekly</option>
+            <option value="last_month">Monthly</option>
+            <option value="last_quarter">Quarterly</option>
+            <option value="last_year">Annual</option>
+          </select>
+        </div>
+
+        <div class="row mb-3" *ngIf="selectedMode === 'dates'">
+          <div class="col-md-6">
+            <label for="fromDate" class="form-label">From Date</label>
+            <input type="date" class="form-control" [(ngModel)]="fromDate" name="fromDate" (change)="onDateChange()"
+              id="fromDate" />
+          </div>
+
+          <div class="col-md-6">
+            <label for="toDate" class="form-label">To Date</label>
+            <input type="date" class="form-control" [(ngModel)]="toDate" name="toDate" [min]="fromDate"
+              (change)="onDateChange()" id="toDate" />
+          </div>
+        </div>
+
+
+
+        <div class="mb-2">
+          <label for="type" class="form-label">Type</label>
+          <select class="form-select" aria-label="Default select example" [(ngModel)]="typeChangeSelect"
+            (change)="TypeChange($event)">
+            <option>Type</option>
+            <option value="Status">Status</option>
+            <option value="Mapping">Mapping</option>
+          </select>
+        </div>
+
+        <div *ngIf="displayStatusSelect">
+          <label for="status" class="form-label" (change)="TypeChange($event)">Choose Status</label>
+          <select class="form-select" [(ngModel)]="selectStatus" aria-label="Default select example">
+            <option>Select</option>
+            <option value="Approved">Approved</option>
+            <option value="Pending">Pending</option>
+          </select>
+        </div>
+
+        <div *ngIf="displayYesNoSelect">
+          <label for="Mapping" class="form-label">Choose Mapping</label>
+          <select class="form-select" [(ngModel)]="selectMapping" aria-label="Default select example">
+            <option>Select</option>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+          </select>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+
+        <button type="button" class="btn btn-success" (click)="downloadReport()" data-bs-dismiss="modal"
+          [disabled]="!( (selectPeriod && !fromDate && !toDate) || (!selectPeriod && fromDate && toDate) )">Download</button>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+
+<!-- <div class="modal" tabindex="-1" [ngStyle]="{ display: filterPopup}">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Modal title</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" (click)="closeFilterPopup()"></button>
+      </div>
+      <div class="modal-body">
+        <p>Modal body text goes here.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" (click)="closeFilterPopup()">Close</button>
+        <button type="button" class="btn btn-primary">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div> -->
+<!-- 
+<div class="modal fade" id="exampleModal" 
+tabindex="-1" aria-labelledby="exampleModalLabel" 
+aria-hidden="true" [ngStyle]="{ display: filterPopup}">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        ...
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+
+
+
+
+
+<!-- <div class="row mb-3 mt-3">
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-header fw-bold">Recent Activity</div>
+      <div class="card-body">
+        <ul class="list-unstyled mb-0">
+          <li *ngFor="let activity of recentActivities">• {{ activity }}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-8">
+    <div class="card shadow-sm h-100">
+      <div class="card-header fw-bold">Monthly Policy Intimations / Registrations</div>
+      <div class="card-body">
+        <div style="height: 200px; background-color: #f0f2f5;" class="d-flex justify-content-center align-items-center">
+          <canvas baseChart
+          [data]="monthlyChartData"
+          [options]="barChartOptions"
+          [type]="'bar'">
+        </canvas>
+
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-header fw-bold">Tasks</div>
+      <div class="card-body">
+        <ul class="list-unstyled mb-0">
+          <li *ngFor="let task of tasks">• {{ task }}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-header fw-bold">Claims by Status</div>
+      <div class="card-body">
+        <div style="height: 180px; background-color: #f0f2f5;" class="d-flex justify-content-center align-items-center">
+          <canvas baseChart
+          [data]="claimsPieData"
+          [options]="pieChartOptions"
+          [type]="'pie'">
+        </canvas>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-header fw-bold">Tavândan</div>
+      <div class="card-body">
+        <div style="height: 180px; background-color: #f0f2f5;" class="d-flex justify-content-center align-items-center">
+            <canvas baseChart
+          [data]="lineChartData"
+          [options]="lineChartOptions"
+          [type]="'line'">
+        </canvas>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+
+<!--MOdal-->
+<!-- Modal -->
+<!-- <div class="modal fade" id="detailsModal" tabindex="-1" aria-labelledby="detailsModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title text-white" id="detailsModalLabel">Policy Intimation Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-start">
+        <p><strong>Total:</strong> 125</p>
+        <p><strong>Approved:</strong> 100</p>
+        <p><strong>Pending:</strong> 25</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+
+<!-- <table
+    id="tableData1"
+    class="table w-100 table-striped table-bordered table-hover mt-1"
+    datatable
+    [dtOptions]="dtOptions"
+    [dtTrigger]="dtTrigger"
+    *ngIf="getAllIntimationRecordsData && getAllIntimationRecordsData.length > 0"
+  >
+    <thead class="table-primary"></thead>
+  </table> -->

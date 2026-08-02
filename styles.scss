@@ -1,0 +1,125 @@
+/* You can add global styles to this file, and also import other style files */
+
+/* Global Styles */
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+:root {
+  // --portalFont: "Roboto", sans-serif;
+    --primaryColor: #002C77;
+    --secondaryColor: #0080B3;
+    --headerBgColor: #fff;
+    --footerBgColor: var(--primaryColor);
+    --menuBgColor: #fff;
+    --menuLableActiveColor: var(--primaryColor);
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+   // background-color: #f8f9fa;
+    background-color: #f6f6f6;
+  }
+  
+  /* Navbar Styles */
+  .navbar {
+    background-color: #185e9a; /* Dark blue (swapped to light blue) */
+    padding: 1rem 2rem;
+  }
+  
+  .navbar-brand {
+    color: #fff !important;
+    font-size: 1.5rem;
+    font-weight: bold;
+  }
+  
+  .navbar-nav .nav-link {
+    color: #fff !important;
+    margin-right: 1rem;
+  }
+  
+  .navbar-nav .nav-link:hover {
+    color: #428bca !important; /* Light blue (swapped to dark blue) */
+  }
+  
+  /* Card Styles */
+  // .card {
+  //   border: none;
+  //   border-radius: 10px;
+  //   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  //  // transition: transform 0.3s ease, box-shadow 0.3s ease;
+  //   background-color: #fff;
+  //   display: flex;
+  //   flex-direction: column;
+  //   height: 100%; /* Ensure the card takes full height */
+  // }
+  
+  // .card:hover {
+  //   transform: translateY(-10px);
+  //   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  // }
+  
+  // .card-body {
+  //   flex: 1; /* Allow the card body to grow and take available space */
+  //   display: flex;
+  //   flex-direction: column;
+  //   padding: 1.5rem;
+  // }
+  
+  // .card-title {
+  //   color: #428bca; /* Light blue (swapped to dark blue) */
+  //   font-size: 1.25rem;
+  //   font-weight: bold;
+  // }
+  
+  // .card-text {
+  //   color: #555;
+  //   flex: 1; /* Allow the text to grow and push the button to the bottom */
+  // }
+  
+  /* Button Styles */
+  .btn-primary {
+    background-color: #185e9a; /* Dark blue (swapped to light blue) */
+    border: none;
+    padding: 0.5rem 1.5rem;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+    margin-top: auto; /* Push the button to the bottom */
+  }
+  
+  /* .btn-primary:hover {
+    background-color: #428bca; 
+  } */
+  
+  /* Custom Button Styles for redirectButton */
+  .btn.redirectButton {
+    background-color: #185e9a; /* Light blue (swapped to dark blue) */
+    color: #fff; /* White text */
+    border: 2px solid #185e9a; /* Light blue (swapped to dark blue) */
+    transition: all 0.3s ease;
+  }
+  
+  .btn.redirectButton:hover {
+    background-color: #428bca; /* Dark blue (swapped to light blue) */
+    color: #fff; /* White text */
+    border-color: #428bca; /* Dark blue (swapped to light blue) */
+  }
+
+.loader {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url("./assets/gifs/Spinner.gif") center center no-repeat rgba(255, 255, 255, 0.6);
+  z-index: 10;
+}
+
+html {
+  scroll-behavior: smooth !important;
+}
